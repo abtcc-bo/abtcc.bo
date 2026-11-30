@@ -142,7 +142,7 @@ Para la página "Comisión directiva", de cada persona:
 - [x] Fotos de Guillermo, Halder, Carmen y Leonardo ✔
 - [x] Foto de Alix ✔
 - [x] Hojas de vida de Guillermo, Halder y Leonardo ✔ (23/11/2026): sus perfiles ya están actualizados.
-- [ ] **Hoja de vida de Carmen** (como la que mandó Alix). Con ella completo su maestría, que ahora dice [PENDIENTE].
+- [x] Presentación de Carmen ✔ (30/11/2026): su perfil ya está actualizado.
 - [ ] **Guillermo:** dónde hizo la especialidad en Psiquiatría (universidad o institución y país).
 - [ ] Enlaces opcionales: LinkedIn, ORCID, Instagram profesional.
 - [ ] **Su permiso** para publicar su foto y datos. Las hojas de vida traen datos privados (carnet, dirección, teléfono, fecha de nacimiento): esos **nunca** se publican.

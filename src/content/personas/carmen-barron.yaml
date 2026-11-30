@@ -7,19 +7,21 @@ textos:
   es:
     cargo: Vicepresidenta
     bio: >-
-      Psicóloga clínica y psicoterapeuta especializada en terapia cognitivo-conductual. Tiene
-      experiencia en el tratamiento de trastornos de ansiedad, TOC, trauma, depresión, TEPT y
-      trastorno límite de la personalidad, y se desempeña en la docencia universitaria de pregrado
-      y posgrado y en supervisión clínica. Es directora del Centro de Terapia Cognitivo Conductual
-      KAIROS, fundadora de TOC Bolivia y de la Red de Adopción Bolivia, y coordina un grupo de
-      habilidades para personas con TLP.
+      Psicóloga clínica con especialidad en terapias cognitivas conductuales y contextuales y máster
+      en Discapacidad. Es docente universitaria y supervisora clínica; coordinó y diseñó el Diplomado
+      en Herramientas Cognitivo Conductuales para la Intervención Psicológica de la Universidad
+      Católica Boliviana hasta su sexta versión y el Diplomado en Atención a la Diversidad hasta su
+      octava, fue becaria de JICA y columnista del periódico Opinión durante diez años. Es directora
+      y psicoterapeuta del Centro de Psicoterapia Cognitivo Conductual KAIRÓS, en Cochabamba, y
+      fundadora de TOC Bolivia y de la Red de Adopción Bolivia: Construyendo vínculos.
     formacion:
-      # [PENDIENTE: maestría — nombre, universidad y país → volver a agregarla aquí]
+      - Máster y especialidad en Integración de Personas con Discapacidad — Universidad de Salamanca (España)
+      - Máster en Educación Superior e Investigación y Tutoría — Universidad Católica Boliviana (Bolivia)
+      - Certificación internacional en TREC (Instituto Albert Ellis, Nueva York) y en DBT y DBT-A (DBT Iberoamérica / Behavioral Tech)
       - Licenciatura en Psicología (por excelencia) — Universidad Mayor de San Simón (Bolivia)
-      - Formación avanzada en TREC, DBT, exposición prolongada, exposición con prevención de respuesta y mindfulness
     areas:
-      - Ansiedad y TOC
-      - Trauma y TEPT
-      - Depresión
-      - Trastorno límite de la personalidad
-      - Supervisión clínica
+      - Psicoterapias basadas en evidencia
+      - TOC y trastornos de ansiedad
+      - Trauma, desregulación emocional y depresión
+      - Adopción y discapacidad psíquica
+      - Docencia y supervisión clínica
