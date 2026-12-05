@@ -123,7 +123,7 @@ Hecho el 25/11/2026 y probado en el navegador con dos cuentas de prueba (ya borr
 - [x] B6 bis. "Mi cuenta" (`/es/socios/mi-cuenta/`): nombre de usuario con revisión en vivo (disponible / ocupado + sugerencias, un cambio cada 30 días) y cambio de contraseña (pide la actual y cierra las otras sesiones).
 - [x] B6. Alta de socios: Claude crea la cuenta y la fila en `socios`, y la web le manda el correo "Elegir mi contraseña" (el mismo de recuperación). Así se creó la cuenta ABTCC-0001 (Leonardo Eyzaguirre, fundador) el 25/11/2026. Mientras no haya cartero propio, el correo es el estándar de Supabase (en inglés) y la página "Crea tu contraseña" también acepta su enlace.
 - [x] B7. Probado con la cuenta real ABTCC-0001 (25/11/2026): correo recibido, contraseña creada e ingreso en la web publicada. Falta confirmar el ingreso con el código o el usuario (eso prueba la clave secreta en Cloudflare).
-- [ ] B8. Tarea diaria (`scheduled` en `src/worker.ts`): una consulta a Supabase para que el plan gratis no se pause.
+- [x] B8. Tarea diaria (`scheduled` en `src/worker.ts`): una consulta a Supabase para que el plan gratis no se pause ✔ (05/12/2026, tras el aviso de Supabase de pausa por inactividad). Cuenta las filas de `socios` con la clave secreta, sin traer datos.
 
 **Configuración de Supabase pendiente (la hace Leo en el panel, pasos en `tareas-para-ti.md`):**
 
