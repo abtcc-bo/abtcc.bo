@@ -99,7 +99,8 @@ Los esquemas en `src/content.config.ts` son la fuente de verdad de los campos. L
 ## Tarea diaria de mantenimiento
 
 - `scheduled` en `src/worker.ts`, programado en `wrangler.jsonc` → `triggers.crons` a las 04:00 UTC (medianoche en Bolivia). Corre aunque nadie entre a la web.
-- Hoy solo deja un registro (los eventos pasados ya no requieren reconstruir: la portada y el listado son dinámicos). Fase 3: agregar ahí la consulta a Supabase para que el plan gratuito no se pause.
+- Deja un registro y consulta Supabase (`despertarSupabase`: cuenta las filas de `socios` con `SUPABASE_SECRET_KEY`, sin traer datos) para que el plan gratuito no pause el proyecto tras 7 días sin actividad (aviso de Supabase del 05/12/2026). Se ve en Cloudflare → abtcc → Observability: "[mantenimiento] Supabase respondió 200". Los eventos pasados no requieren reconstruir: la portada y el listado son dinámicos.
+- Probar la tarea en local: `npm run build`, copiar `dist/server/wrangler.json` sin `"remote": true` en `r2_buckets` (si no, wrangler pide entrar a Cloudflare), `npx wrangler dev --config <copia>` y `POST /cdn-cgi/local/explorer/api/local/scheduled?worker=abtcc` con `{"cron":"0 4 * * *"}`.
 - No usar tareas programadas de GitHub Actions para esto: se desactivan tras 60 días sin cambios en el repositorio.
 
 ## Prohibiciones
