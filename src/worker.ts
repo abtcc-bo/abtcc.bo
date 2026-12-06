@@ -22,14 +22,14 @@ export default {
 	},
 };
 
-/** Variables del Worker que usa la tarea diaria (las mismas de astro.config.mjs y los Secretos de Cloudflare). */
+/** Secreto del Worker que usa la tarea (el mismo Secreto de Cloudflare que usa el área de socios). */
 interface EntornoTarea {
-	SUPABASE_URL?: string;
-	SUPABASE_PUBLISHABLE_KEY?: string;
 	SUPABASE_SECRET_KEY?: string;
 }
 
-// Valores públicos por defecto, iguales a los de astro.config.mjs (la tarea diaria no pasa por Astro).
+// Dirección y clave publicable fijas, iguales a las de astro.config.mjs, que son las que usa la web (Astro las deja
+// escritas al construir). No se leen de las variables del Worker: el 06/12/2026 había ahí una SUPABASE_URL vieja, de
+// otro proyecto que ya no existe, y la tarea recibía "error code: 1016" (530) sin llegar a Supabase.
 const SUPABASE_URL = 'https://wovpcapdjvxiarbdwmyf.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_T-OOxRo-wUVPRaGo-eSrcA_Rq1rU_Fg';
 
@@ -37,12 +37,11 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_T-OOxRo-wUVPRaGo-eSrcA_Rq1rU_Fg
  * El plan gratuito de Supabase pausa el proyecto tras 7 días sin actividad. Una consulta a la base de datos dos veces
  * al día lo mantiene despierto. Trae un solo código de `socios` con la clave secreta, que nunca sale del Worker.
  * Sin clave secreta usa la publicable (la base responde "sin permiso", pero la consulta igual llega).
- * Si la respuesta no es 200, reintenta hasta 3 veces y anota el motivo (el 06/12/2026 Cloudflare devolvió 530 y la
- * consulta no llegó a Supabase, que pausó el proyecto).
+ * Si la respuesta no es 200, reintenta hasta 3 veces y anota el motivo.
  */
 async function despertarSupabase(env: EntornoTarea) {
-	const url = (env.SUPABASE_URL || SUPABASE_URL).replace(/\/+$/, '');
-	const clave = env.SUPABASE_SECRET_KEY || env.SUPABASE_PUBLISHABLE_KEY || SUPABASE_PUBLISHABLE_KEY;
+	const url = SUPABASE_URL;
+	const clave = env.SUPABASE_SECRET_KEY || SUPABASE_PUBLISHABLE_KEY;
 	const tipoClave = env.SUPABASE_SECRET_KEY ? 'secreta' : 'publicable';
 	for (let intento = 1; intento <= 3; intento++) {
 		try {
