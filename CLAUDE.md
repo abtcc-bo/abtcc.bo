@@ -96,11 +96,11 @@ Los esquemas en `src/content.config.ts` son la fuente de verdad de los campos. L
 - En páginas dinámicas Astro envía la CSP como encabezado; en estáticas, como `<meta>`.
 - Resto de encabezados de seguridad: `public/_headers` (archivos estáticos) y `src/lib/seguridad.ts` (respuestas del Worker). Mantenerlos iguales. Verificar en securityheaders.com al publicar.
 
-## Tarea diaria de mantenimiento
+## Tarea de mantenimiento (dos veces al día)
 
-- `scheduled` en `src/worker.ts`, programado en `wrangler.jsonc` → `triggers.crons` a las 04:00 UTC (medianoche en Bolivia). Corre aunque nadie entre a la web.
-- Deja un registro y consulta Supabase (`despertarSupabase`: cuenta las filas de `socios` con `SUPABASE_SECRET_KEY`, sin traer datos) para que el plan gratuito no pause el proyecto tras 7 días sin actividad (aviso de Supabase del 05/12/2026). Se ve en Cloudflare → abtcc → Observability: "[mantenimiento] Supabase respondió 200". Los eventos pasados no requieren reconstruir: la portada y el listado son dinámicos.
-- Probar la tarea en local: `npm run build`, copiar `dist/server/wrangler.json` sin `"remote": true` en `r2_buckets` (si no, wrangler pide entrar a Cloudflare), `npx wrangler dev --config <copia>` y `POST /cdn-cgi/local/explorer/api/local/scheduled?worker=abtcc` con `{"cron":"0 4 * * *"}`.
+- `scheduled` en `src/worker.ts`, programado en `wrangler.jsonc` → `triggers.crons` a las 04:00 y 16:00 UTC (medianoche y mediodía en Bolivia). Corre aunque nadie entre a la web.
+- Deja un registro y consulta Supabase (`despertarSupabase`: pide un código de `socios` con `SUPABASE_SECRET_KEY`) para que el plan gratuito no pause el proyecto tras 7 días sin actividad. Si la respuesta no es 200, reintenta 3 veces (cada 20 s) y anota estado, `cf-ray` y el comienzo de la respuesta. Se ve en Cloudflare → abtcc → pestaña Observabilidad, buscando "mantenimiento": "[mantenimiento] Supabase respondió 200". Historia: el 06/12/2026 la primera consulta (HEAD, una vez al día) recibió 530 de Cloudflare sin llegar a Supabase, y el proyecto se pausó; se reactivó con el conector de Supabase (`restore_project`). Revisar en los registros de Supabase (`edge_logs`) que la consulta llegue. Los eventos pasados no requieren reconstruir: la portada y el listado son dinámicos.
+- Probar la tarea en local: construir con `"remote": true` quitado de `r2_buckets` en `wrangler.jsonc` (si no, falla pidiendo entrar a Cloudflare; devolverlo después), `npx wrangler dev --config dist/server/wrangler.json` y `POST /cdn-cgi/local/explorer/api/local/scheduled?worker=abtcc` con `{"cron":"0 4,16 * * *"}`.
 - No usar tareas programadas de GitHub Actions para esto: se desactivan tras 60 días sin cambios en el repositorio.
 
 ## Prohibiciones
