@@ -34,10 +34,11 @@ const SUPABASE_URL = 'https://wovpcapdjvxiarbdwmyf.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_T-OOxRo-wUVPRaGo-eSrcA_Rq1rU_Fg';
 
 /**
- * El plan gratuito de Supabase pausa el proyecto tras 7 días sin actividad. Una consulta a la base de datos dos veces
- * al día lo mantiene despierto. Trae un solo código de `socios` con la clave secreta, que nunca sale del Worker.
- * Sin clave secreta usa la publicable (la base responde "sin permiso", pero la consulta igual llega).
- * Si la respuesta no es 200, reintenta hasta 3 veces y anota el motivo.
+ * El plan gratuito de Supabase pausa el proyecto tras 7 días sin actividad. Dos veces al día la tarea llama a la
+ * función `latido()` de la base (supabase/migrations/20261207043000_latido.sql) con la clave secreta, que nunca sale
+ * del Worker: pasa por la base de datos sin leer ningún dato. Sin clave secreta usa la publicable, que no tiene
+ * permiso (la base responde 401, pero la consulta igual llega). Si la respuesta no es 200, reintenta hasta 3 veces y
+ * anota el motivo.
  */
 async function despertarSupabase(env: EntornoTarea) {
 	const url = SUPABASE_URL;
@@ -45,13 +46,15 @@ async function despertarSupabase(env: EntornoTarea) {
 	const tipoClave = env.SUPABASE_SECRET_KEY ? 'secreta' : 'publicable';
 	for (let intento = 1; intento <= 3; intento++) {
 		try {
-			const respuesta = await fetch(`${url}/rest/v1/socios?select=codigo&limit=1`, {
+			const respuesta = await fetch(`${url}/rest/v1/rpc/latido`, {
+				method: 'POST',
 				headers: {
 					apikey: clave,
-					Accept: 'application/json',
+					'Content-Type': 'application/json',
 					'User-Agent': 'abtcc-mantenimiento',
 					...(clave.startsWith('eyJ') && { Authorization: `Bearer ${clave}` }),
 				},
+				body: '{}',
 			});
 			const cuerpo = (await respuesta.text()).slice(0, 200);
 			if (respuesta.ok) {
