@@ -177,13 +177,17 @@ const eventosTextos = defineCollection({
 		 * sale el del próximo evento que lo tenga. Título en tres partes: `realce` (dorado), `texto` y `cursiva`
 		 * ("XI" + "SIALAPCCO" + "Bolivia"). `sello`: hasta 3 líneas del sello girado ("YA ESTÁ" / "PREVENTA" /
 		 * "abierta", la última en cursiva). `foto`: si falta, usa `foto_cabecera`. `logo_aliado`: logo BLANCO de
-		 * quien organiza junto con la ABTCC. `hasta`: desde esa fecha deja de salir.
+		 * quien organiza junto con la ABTCC. `hasta`: desde esa fecha deja de salir. `etapas`: sello y nota que
+		 * reemplazan a `sello` y `nota` hasta cada fecha (p. ej. "pago súper anticipado" hasta el 31 de diciembre,
+		 * luego "preventa" hasta el 22 de febrero); pasada la última, vuelven `sello` y `nota`. Cambia sola, también
+		 * en páginas guardadas en caché.
 		 */
 		anuncio: z
 			.object({
 				antetitulo: z.string(),
 				titulo: z.object({ realce: z.string().optional(), texto: z.string(), cursiva: z.string().optional() }),
 				sello: z.array(z.string()).max(3).default([]),
+				etapas: z.array(z.object({ hasta: fechaHora, sello: z.array(z.string()).max(3), nota: z.string().optional() })).default([]),
 				boton: z.string(),
 				nota: z.string().optional(),
 				foto: image().optional(),
@@ -259,23 +263,39 @@ const eventosTextos = defineCollection({
 						texto: z.string(),
 						tarifas: z.array(z.object({ nombre: z.string(), monto: z.string(), nota: z.string().optional(), destacada: z.boolean().default(false) })).default([]),
 						/**
-						 * Tabla de precios en lugar de `tarifas`: un recuadro por grupo (p. ej. "Desde Bolivia" en Bs y "Desde
-						 * otros países" en USD, con cómo se paga en `medio`) y en cada fila el precio de preventa (`anticipada`,
-						 * grande) y el `regular`. `anticipada` / `regular`: rótulos de las dos columnas; `vigencia`: hasta
-						 * cuándo vale la preventa.
+						 * Tabla de precios por etapas en lugar de `tarifas` (TablaPrecios.astro). `etapas`: de la más barata a
+						 * la regular, cada una con `nombre`, `corto` (para las pastillas), `fechas` (texto visible) y `hasta`
+						 * (la última no lleva). La etapa en curso se enciende, las que pasaron se apagan (oscuras y tachadas)
+						 * y las que vienen quedan en espera; se calcula al armar la página y otra vez en el navegador, así que
+						 * cambia sola en la fecha. `rotulos`: textos de la tabla (`quedan` lleva {n}). Un recuadro por grupo
+						 * ("Desde Bolivia" en Bs, "Desde otros países" en USD, con cómo se paga en `medio`); en cada fila,
+						 * `montos` en el mismo orden que `etapas` ("Bs 220"); el ahorro frente al último se calcula solo.
 						 */
 						precios: z
 							.object({
-								anticipada: z.string(),
-								regular: z.string(),
-								vigencia: z.string().optional(),
+								etapas: z
+									.array(z.object({ nombre: z.string(), corto: z.string(), fechas: z.string(), hasta: fechaHora.optional() }))
+									.min(2),
+								rotulos: z.object({
+									etapa: z.string(),
+									ahora: z.string(),
+									termino: z.string(),
+									luego: z.string(),
+									ahorras: z.string(),
+									quedan: z.string(),
+									queda_uno: z.string(),
+									ultimo_dia: z.string(),
+								}),
 								grupos: z.array(
 									z.object({
 										titulo: z.string(),
 										medio: z.string(),
-										filas: z.array(z.object({ nombre: z.string(), nota: z.string().optional(), anticipada: z.string(), regular: z.string() })),
+										filas: z.array(z.object({ nombre: z.string(), nota: z.string().optional(), montos: z.array(z.string()).min(2) })),
 									}),
 								),
+							})
+							.refine((p) => p.grupos.every((g) => g.filas.every((f) => f.montos.length === p.etapas.length)), {
+								message: 'Cada fila de `precios` necesita un monto por etapa (`montos` del mismo largo que `etapas`).',
 							})
 							.optional(),
 						incluye_titulo: z.string(),

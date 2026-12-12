@@ -36,6 +36,11 @@ const credito = !a?.foto && datos?.foto_cabecera ? datos.credito_foto : undefine
 const termina = datos ? (a?.hasta ?? datos.fin ?? datos.inicio) : undefined;
 const lugar = datos?.lugar && [datos.lugar.nombre, datos.lugar.ciudad].filter(Boolean).join(' · ');
 
+// Sello y nota por etapa de pago (`anuncio.etapas`): la primera cuyo `hasta` no pasó; pasadas todas, `sello` y
+// `nota`. Se dibujan todas las variantes y se deja visible la de hoy; el script vuelve a elegir en el navegador.
+const variantes = a ? [...a.etapas.map((e) => ({ hasta: e.hasta, sello: e.sello, nota: e.nota })), { hasta: undefined, sello: a.sello, nota: a.nota }] : [];
+const primeraVigente = variantes.findIndex((v) => !v.hasta || v.hasta >= ahora);
+
 // Cuenta regresiva inicial (el script la actualiza cada segundo).
 const falta = datos ? Math.max(0, datos.inicio.getTime() - ahora.getTime()) : 0;
 const dos = (n: number) => String(n).padStart(2, '0');
@@ -72,17 +77,18 @@ const cuenta = [
 				</div>
 				<div class="sombra" aria-hidden="true" />
 
-				{
-					a.sello.length > 0 && (
-						<div class="sello" aria-hidden="true">
-							<div class="sello-giro">
-								{a.sello.map((linea) => (
-									<span>{linea}</span>
-								))}
+				{variantes.map(
+					(variante, i) =>
+						variante.sello.length > 0 && (
+							<div class="sello" aria-hidden="true" data-variante={i} data-hasta={variante.hasta?.toISOString()} hidden={i !== primeraVigente}>
+								<div class="sello-giro">
+									{variante.sello.map((linea) => (
+										<span>{linea}</span>
+									))}
+								</div>
 							</div>
-						</div>
-					)
-				}
+						),
+				)}
 
 				<div class="contenido">
 					<div class="logos aparece">
@@ -139,7 +145,14 @@ const cuenta = [
 						<span class="boton-anuncio">
 							{a.boton} <span class="flecha" aria-hidden="true">→</span>
 						</span>
-						{a.nota && <span class="nota">{a.nota}</span>}
+						{variantes.map(
+							(variante, i) =>
+								variante.nota && (
+									<span class="nota" data-variante={i} data-hasta={variante.hasta?.toISOString()} hidden={i !== primeraVigente}>
+										{variante.nota}
+									</span>
+								),
+						)}
 					</p>
 				</div>
 
@@ -743,6 +756,15 @@ const cuenta = [
 		});
 		ventana.addEventListener('cancel', silenciar);
 		ventana.addEventListener('close', () => clearInterval(reloj));
+
+		// Sello y nota de la etapa de pago de hoy (la página pudo armarse antes de que cambiara la etapa).
+		const variantes = [...ventana.querySelectorAll<HTMLElement>('[data-variante]')];
+		const indices = [...new Set(variantes.map((v) => v.dataset.variante))];
+		const deHoy = indices.find((i) => {
+			const hasta = variantes.find((v) => v.dataset.variante === i)?.dataset.hasta;
+			return !hasta || Date.parse(hasta) >= Date.now();
+		});
+		for (const v of variantes) v.hidden = v.dataset.variante !== deHoy;
 
 		const vigente = Date.parse(ventana.dataset.termina!) > Date.now();
 		if (vigente && !yaVista()) {

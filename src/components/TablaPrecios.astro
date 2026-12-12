@@ -1,7 +1,11 @@
 ---
-// Precios de un seminario o simposio (`seminario.inscripcion.precios` del es.md): un recuadro por grupo ("Desde
-// Bolivia" en Bs, "Desde otros países" en USD) y, en cada fila, el precio de preventa en grande y el regular al lado.
-// El primer recuadro va en el color de los rótulos del tema (en el tajibo, rosa); el segundo, en el de la banda.
+// Precios de un seminario o simposio por etapas (`seminario.inscripcion.precios` del es.md), diseño "Inscripción por
+// etapas" (12/12/2026). Arriba, las etapas en fila (súper anticipado → anticipado → regular): la vigente se enciende
+// (verde, "Vigente" y cuántos días le quedan), las que pasaron se apagan (oscuras y tachadas) y las que vienen
+// esperan. Debajo, un recuadro por grupo ("Desde Bolivia" en Bs, "Desde otros países" en USD) con el precio vigente
+// en grande, cuánto se ahorra frente al último y, en pastillas, los precios de todas las etapas.
+// La etapa se calcula al armar la página y otra vez en el navegador (la página se publica una vez y las fechas pasan
+// solas). Sin JavaScript queda la de la publicación y no sale "Quedan N días".
 import type { Evento } from '../lib/contenido';
 
 type Precios = NonNullable<NonNullable<NonNullable<Evento['texto']['data']['seminario']>['inscripcion']>['precios']>;
@@ -11,55 +15,259 @@ interface Props {
 }
 
 const { precios } = Astro.props;
+const { etapas, rotulos } = precios;
+
+const ahora = new Date();
+const encontrada = etapas.findIndex((e) => !e.hasta || e.hasta >= ahora);
+const actual = encontrada === -1 ? etapas.length - 1 : encontrada;
+const estado = (i: number) => (i < actual ? 'pasada' : i === actual ? 'actual' : 'futura');
+
+// "Bs 220" → { prefijo: "Bs", valor: 220 }, para calcular el ahorro frente al último precio.
+const leer = (monto: string) => {
+	const m = monto.match(/^(\D*?)\s*(\d+(?:[.,]\d+)?)\s*$/);
+	return m ? { prefijo: m[1], valor: Number(m[2].replace(',', '.')) } : undefined;
+};
+const ahorro = (montos: string[], i: number) => {
+	const este = leer(montos[i]);
+	const ultimo = leer(montos[montos.length - 1]);
+	if (!este || !ultimo || este.prefijo !== ultimo.prefijo || ultimo.valor <= este.valor) return undefined;
+	const diferencia = Math.round((ultimo.valor - este.valor) * 100) / 100;
+	return `${rotulos.ahorras} ${este.prefijo} ${diferencia}`.replace(/\s+/g, ' ');
+};
+const limites = JSON.stringify(etapas.map((e) => e.hasta?.toISOString() ?? null));
 ---
 
-<div class="precios">
-	{precios.vigencia && <p class="etiqueta vigencia">{precios.vigencia}</p>}
+<div class="precios" data-precios={limites}>
+	<ol class="etapas">
+		{
+			etapas.map((etapa, i) => (
+				<li class="etapa" data-etapa={i} data-estado={estado(i)}>
+					<p class="cabeza-etapa">
+						<span class="numero-etapa">
+							{rotulos.etapa} {i + 1}
+						</span>
+						<span class="insignia">
+							<span class="si-actual">{rotulos.ahora}</span>
+							<span class="si-pasada">
+								<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+									<path d="M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18z M12 7v5l3 2" />
+								</svg>
+								{rotulos.termino}
+							</span>
+							<span class="si-futura">{rotulos.luego}</span>
+						</span>
+					</p>
+					<h4>{etapa.nombre}</h4>
+					<p class="fechas">{etapa.fechas}</p>
+					{etapa.hasta && (
+						<p class="quedan si-actual" data-quedan={rotulos.quedan} data-queda-uno={rotulos.queda_uno} data-ultimo-dia={rotulos.ultimo_dia} hidden />
+					)}
+				</li>
+			))
+		}
+	</ol>
+
 	<div class="grupos">
 		{
-			precios.grupos.map((grupo, i) => (
-				<section class:list={['grupo', `grupo-${i % 2 === 0 ? 'a' : 'b'}`]} aria-label={grupo.titulo}>
+			precios.grupos.map((grupo, g) => (
+				<section class:list={['grupo', `grupo-${g % 2 === 0 ? 'a' : 'b'}`]} aria-label={grupo.titulo}>
 					<header>
 						<h4>{grupo.titulo}</h4>
 						<p>{grupo.medio}</p>
 					</header>
-					<table>
-						<thead>
-							<tr>
-								<td />
-								<th scope="col">{precios.anticipada}</th>
-								<th scope="col">{precios.regular}</th>
-							</tr>
-						</thead>
-						<tbody>
-							{grupo.filas.map((fila) => (
-								<tr>
-									<th scope="row">
+					<ul class="filas">
+						{grupo.filas.map((fila) => (
+							<li class="fila">
+								<div class="cabeza-fila">
+									<p class="quien">
 										<span class="nombre">{fila.nombre}</span>
 										{fila.nota && <span class="nota">{fila.nota}</span>}
-									</th>
-									<td class="anticipada">{fila.anticipada}</td>
-									<td class="regular">{fila.regular}</td>
-								</tr>
-							))}
-						</tbody>
-					</table>
+									</p>
+									<p class="vigente" aria-hidden="true">
+										{fila.montos.map((monto, i) => {
+											const texto = ahorro(fila.montos, i);
+											return (
+												<span class="monto-etapa" data-etapa={i} data-estado={estado(i)}>
+													{texto && <span class="ahorro">{texto}</span>}
+													<span class="monto">{monto}</span>
+												</span>
+											);
+										})}
+									</p>
+								</div>
+								<ol class="escalera">
+									{fila.montos.map((monto, i) => (
+										<li data-etapa={i} data-estado={estado(i)}>
+											<span class="corto">{etapas[i].corto}</span> <span class="punto" aria-hidden="true">·</span> {monto}
+											<span class="visualmente-oculto si-actual">({rotulos.ahora})</span>
+										</li>
+									))}
+								</ol>
+							</li>
+						))}
+					</ul>
 				</section>
 			))
 		}
 	</div>
 </div>
 
+<script>
+	// Etapa vigente según la fecha de hoy: la primera cuyo `hasta` no pasó (la última no tiene). Cada elemento con
+	// `data-etapa` recibe su estado (pasada, actual o futura) y la etapa vigente dice cuántos días le quedan.
+	const DIA = 86_400_000;
+	for (const caja of document.querySelectorAll<HTMLElement>('[data-precios]')) {
+		const limites = JSON.parse(caja.dataset.precios ?? '[]') as (string | null)[];
+		const ahora = Date.now();
+		let actual = limites.findIndex((h) => !h || Date.parse(h) >= ahora);
+		if (actual === -1) actual = limites.length - 1;
+		for (const el of caja.querySelectorAll<HTMLElement>('[data-etapa]')) {
+			const i = Number(el.dataset.etapa);
+			el.dataset.estado = i < actual ? 'pasada' : i === actual ? 'actual' : 'futura';
+		}
+		const hasta = limites[actual];
+		const quedan = caja.querySelector<HTMLElement>(`.etapa[data-etapa="${actual}"] [data-quedan]`);
+		if (hasta && quedan) {
+			const dias = Math.floor((Date.parse(hasta) - ahora) / DIA);
+			quedan.textContent =
+				dias < 1 ? quedan.dataset.ultimoDia! : dias === 1 ? quedan.dataset.quedaUno! : quedan.dataset.quedan!.replace('{n}', String(dias));
+			quedan.hidden = false;
+		}
+	}
+</script>
+
 <style>
-	.vigencia {
-		margin: 0 0 1rem;
-		background: var(--color-acento-suave);
-		border-color: var(--color-acento-suave);
+	/* ---------- Etapas ---------- */
+	.etapas {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+		gap: 1rem;
+		margin: 0 0 1.5rem;
+		padding: 0;
+		list-style: none;
+		font-family: var(--fuente-interfaz);
+	}
+	.etapa {
+		display: grid;
+		align-content: start;
+		gap: 0.35rem;
+		padding: 1.25rem 1.4rem 1.3rem;
+		border: 1px solid var(--color-borde);
+		border-radius: var(--radio);
+		border-start-start-radius: 2rem;
+		background: var(--color-tarjeta);
+		transition:
+			background-color 0.4s ease,
+			color 0.4s ease,
+			box-shadow 0.4s ease;
+	}
+	.cabeza-etapa {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem;
+		margin: 0;
+	}
+	.numero-etapa {
+		font-size: 0.75rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
 		color: var(--color-rotulo);
 	}
+	.insignia > span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.25rem 0.7rem;
+		border-radius: 99px;
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+	}
+	.insignia svg {
+		width: 0.85rem;
+		height: 0.85rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.6;
+		stroke-linecap: round;
+	}
+	.etapa h4 {
+		margin: 0;
+		font-family: var(--fuente-titulos);
+		font-size: 1.45rem;
+		line-height: 1.15;
+		color: var(--color-titulos);
+	}
+	.fechas,
+	.quedan {
+		margin: 0;
+		font-size: 0.95rem;
+		color: var(--color-texto-suave);
+	}
+	.quedan {
+		font-weight: 800;
+	}
+
+	/* Qué se ve en cada estado: cada pieza `.si-<estado>` solo dentro de su estado. */
+	[data-estado]:not([data-estado='actual']) .si-actual,
+	[data-estado]:not([data-estado='pasada']) .si-pasada,
+	[data-estado]:not([data-estado='futura']) .si-futura {
+		display: none;
+	}
+
+	/* Vigente: encendida, en el verde del tema, con el sol como insignia. */
+	.etapa[data-estado='actual'] {
+		border-color: var(--color-oscuro);
+		background: var(--color-oscuro);
+		color: #fff;
+		box-shadow: 0 18px 40px -18px rgb(14 77 46 / 0.65);
+	}
+	.etapa[data-estado='actual'] .numero-etapa,
+	.etapa[data-estado='actual'] .quedan {
+		color: var(--color-realce);
+	}
+	.etapa[data-estado='actual'] h4 {
+		color: #fff;
+	}
+	.etapa[data-estado='actual'] .fechas {
+		color: #e3f0e6;
+	}
+	.insignia .si-actual {
+		background: var(--color-realce);
+		color: var(--color-oscuro);
+	}
+	/* Finalizada: oscura, apagada y tachada. */
+	.etapa[data-estado='pasada'] {
+		border-color: #2b302d;
+		background: #2b302d;
+		color: #c3c9c5;
+	}
+	.etapa[data-estado='pasada'] .numero-etapa,
+	.etapa[data-estado='pasada'] .fechas {
+		color: #c3c9c5;
+	}
+	.etapa[data-estado='pasada'] h4 {
+		color: #e6e9e7;
+		text-decoration: line-through;
+		text-decoration-thickness: 2px;
+	}
+	.insignia .si-pasada {
+		background: #000;
+		color: #fff;
+	}
+	/* Próxima: en espera. */
+	.insignia .si-futura {
+		border: 1px solid var(--color-borde);
+		color: var(--color-texto-suave);
+	}
+
+	/* ---------- Recuadros de precios ---------- */
 	.grupos {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+		grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
 		gap: 1.25rem;
 	}
 	.grupo {
@@ -80,7 +288,7 @@ const { precios } = Astro.props;
 	.grupo-b header {
 		background: var(--color-banda);
 	}
-	h4 {
+	header h4 {
 		margin: 0;
 		font-family: var(--fuente-titulos);
 		font-size: 1.5rem;
@@ -93,31 +301,29 @@ const { precios } = Astro.props;
 		font-size: 0.9375rem;
 		opacity: 0.92;
 	}
-	table {
-		width: 100%;
-		border-collapse: collapse;
+	.filas {
+		margin: 0;
+		padding: 0.25rem 1.75rem 0.75rem;
+		list-style: none;
 		font-family: var(--fuente-interfaz);
 	}
-	thead th {
-		padding: 1rem 1rem 0.25rem;
-		font-size: 0.75rem;
-		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-align: right;
-		text-transform: uppercase;
-		color: var(--color-texto-suave);
+	.fila {
+		display: grid;
+		gap: 0.75rem;
+		padding: 1.1rem 0;
 	}
-	thead th:last-child,
-	tbody td:last-child {
-		padding-right: 1.75rem;
-	}
-	tbody tr + tr {
+	.fila + .fila {
 		border-top: 1px solid var(--color-borde);
 	}
-	tbody th {
-		padding: 1rem 0.5rem 1rem 1.75rem;
-		font-weight: 400;
-		text-align: left;
+	.cabeza-fila {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5rem 1rem;
+	}
+	.quien {
+		margin: 0;
 	}
 	.nombre {
 		display: block;
@@ -129,46 +335,84 @@ const { precios } = Astro.props;
 		font-size: 0.875rem;
 		color: var(--color-texto-suave);
 	}
-	tbody td {
-		padding: 1rem;
-		text-align: right;
+	.vigente {
+		margin: 0;
+	}
+	.monto-etapa {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: flex-end;
+		gap: 0.35rem 0.75rem;
+	}
+	.monto-etapa:not([data-estado='actual']) {
+		display: none;
+	}
+	.monto {
+		font-family: var(--fuente-titulos);
+		font-size: clamp(1.75rem, 1.4rem + 1vw, 2.3rem);
+		font-weight: 700;
+		line-height: 1.05;
+		color: var(--color-rotulo);
 		white-space: nowrap;
 	}
-	.anticipada {
-		font-family: var(--fuente-titulos);
-		font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.9rem);
-		font-weight: 700;
-		color: var(--color-rotulo);
-	}
-	.grupo-b .anticipada {
+	.grupo-b .monto {
 		color: var(--color-acento);
 	}
-	.regular {
-		font-size: 1.05rem;
-		font-weight: 600;
-		color: var(--color-texto-suave);
+	.ahorro {
+		padding: 0.2rem 0.65rem;
+		border-radius: 99px;
+		background: var(--color-acento-suave);
+		color: var(--color-rotulo);
+		font-size: 0.8125rem;
+		font-weight: 800;
+		white-space: nowrap;
 	}
+	.grupo-b .ahorro {
+		background: #e3f0e6;
+		color: var(--color-acento);
+	}
+
+	/* Pastillas con los precios de todas las etapas, con el mismo estado que las etapas de arriba. */
+	.escalera {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.escalera li {
+		padding: 0.25rem 0.7rem;
+		border: 1px solid var(--color-borde);
+		border-radius: 99px;
+		background: var(--color-superficie);
+		color: var(--color-texto-suave);
+		font-size: 0.8125rem;
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	.escalera li[data-estado='actual'] {
+		border-color: var(--color-oscuro);
+		background: var(--color-oscuro);
+		color: #fff;
+	}
+	.escalera li[data-estado='pasada'] {
+		border-color: #2b302d;
+		background: #2b302d;
+		color: #c3c9c5;
+		text-decoration: line-through;
+	}
+
 	@media (max-width: 30rem) {
 		header,
-		tbody th {
-			padding-left: 1rem;
+		.filas {
+			padding-inline: 1rem;
 		}
-		thead th,
-		tbody td {
-			padding-inline: 0.4rem;
-		}
-		thead th {
-			letter-spacing: 0.04em;
-		}
-		thead th:last-child,
-		tbody td:last-child {
-			padding-right: 1rem;
-		}
-		.anticipada {
-			font-size: 1.35rem;
-		}
-		.regular {
-			font-size: 0.9375rem;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.etapa {
+			transition: none;
 		}
 	}
 </style>

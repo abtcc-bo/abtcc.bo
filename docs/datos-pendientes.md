@@ -84,8 +84,8 @@ La página completa ya es pública (`src/content/eventos/2027-03-12-xi-sialapcco
 - [ ] Lema o tema central
 - [ ] Programa académico (lo cierra el Dr. Guillermo Rivera hacia el 10 dic.; ponentes internacionales hacia el 5 dic.): conferencias, talleres, conversatorios y mesas redondas, y comunicaciones orales; ponentes con foto, país y tema. Por pedido de ALAPCCO (23/11/2026) la web no muestra cantidades hasta que el programa esté cerrado: entonces agregar `cifra` a cada formato en `es.md`
 - [ ] Comunicaciones orales: criterios, fechas y forma de envío
-- [x] Tarifas ✔ (22/11/2026), por los dos días: estudiantes Bs 240 / 300, profesionales Bs 480 / 600; internacionales USD 25 / 30 y USD 50 / 60 (preventa / regular)
-- [ ] **Fecha en que termina la preventa** (va en `vigencia` de es.md y en `hasta` de los costos de evento.yaml)
+- [x] Tarifas ✔ (22/11/2026; súper anticipado el 12/12/2026), por los dos días: estudiantes Bs 220 / 240 / 300, profesionales Bs 400 / 480 / 600; internacionales USD 20 / 25 / 30 y USD 40 / 50 / 60 (súper anticipado hasta el 31/12 / anticipado hasta el 22/02 / regular)
+- [x] Fechas de las etapas de pago ✔ (12/12/2026): súper anticipado hasta el 31/12/2026, anticipado (preventa) hasta el 22/02/2027
 - [ ] ¿Hay tarifa especial para miembros de ALAPCCO o de la ABTCC? (el plan no la menciona: la saqué de la página)
 - [x] Forma de inscripción ✔ (20/11/2026): sin plataforma. QR del Banco Económico (desde Bolivia, archivo `qr-pago.png`, vence el 18/11/2027) y PayPal `paypal.me/InstitutoPsitecBO` (desde el exterior); el comprobante se manda por WhatsApp. Las cuentas son del equipo organizador mientras la ABTCC abre la suya: cambiar QR y PayPal cuando exista la cuenta institucional (la web ya no lo menciona; sin `nota`, pedido del 23/11/2026)
 - [ ] ¿Habrá modalidad virtual?

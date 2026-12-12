@@ -176,7 +176,7 @@ La página completa del evento **ya es pública** (desde el 22/11/2026, cuando s
 - [ ] Programa y ponentes (foto, país y tema de cada uno).
 - [x] Forma de inscripción: QR, PayPal y comprobante por WhatsApp (+591 71402980) ✔ ya está en la página.
 - [x] Montos de cada tarifa (preventa y regular, en Bs y en USD) ✔
-- [ ] **Hasta qué fecha vale la preventa.**
+- [x] Hasta qué fecha vale cada tarifa ✔ (súper anticipado hasta el 31 de diciembre, preventa hasta el 22 de febrero)
 - [ ] Cuando la ABTCC tenga cuenta propia: mandarme el QR y el PayPal nuevos para cambiarlos.
 - [ ] El QR actual vence el **18/11/2027**: si el evento se mueve después de esa fecha, pedir uno nuevo al banco.
 - [ ] Horas del certificado (ya dice "certificado digital").

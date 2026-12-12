@@ -10,10 +10,24 @@ anuncio:
     realce: XI
     texto: SIALAPCCO
     cursiva: Bolivia
+  # Sello y nota que cambian solos con la etapa de pago (`etapas`); pasada la última fecha, quedan `sello` y `nota`.
   sello:
     - YA ESTÁ
-    - PREVENTA
-    - abierta
+    - ABIERTA
+    - inscríbete
+  etapas:
+    - hasta: "2026-12-31T23:59-04:00"
+      sello:
+        - PAGO
+        - SÚPER
+        - anticipado
+      nota: Tarifa preferencial hasta el 31 de diciembre
+    - hasta: "2027-02-22T23:59-04:00"
+      sello:
+        - YA ESTÁ
+        - PREVENTA
+        - abierta
+      nota: Pago anticipado hasta el 22 de febrero
   boton: Quiero inscribirme
   nota: Por primera vez en Bolivia
   logo_aliado: ./alapcco-blanco.png
@@ -132,36 +146,52 @@ seminario:
     antetitulo: Inscripción
     titulo: Reserva tu lugar
     texto: Los cupos son limitados. Inscribirte es simple, en tres pasos, y te acompaña una persona del equipo por WhatsApp.
-    # Tarifas por los dos días, del plan operativo (22/11/2026).
-    # [PENDIENTE: fecha en que termina la preventa → `vigencia: "Preventa hasta el 31 de enero"`]
+    # Tarifas por los dos días, en tres etapas (pago súper anticipado agregado el 12/12/2026). La etapa en curso se
+    # enciende y las vencidas se apagan solas en la fecha de `hasta`. Los mismos montos están en `costos` de
+    # evento.yaml (para Google): si cambia uno, cambiar los dos.
     precios:
-      anticipada: Preventa
-      regular: Regular
+      etapas:
+        - nombre: Pago súper anticipado
+          corto: Súper anticipado
+          fechas: Hasta el 31 de diciembre
+          hasta: "2026-12-31T23:59-04:00"
+        - nombre: Pago anticipado
+          corto: Anticipado
+          fechas: Del 1 de enero al 22 de febrero
+          hasta: "2027-02-22T23:59-04:00"
+        - nombre: Pago regular
+          corto: Regular
+          fechas: Desde el 23 de febrero
+      rotulos:
+        etapa: Etapa
+        ahora: Vigente
+        termino: Finalizada
+        luego: Próxima
+        ahorras: Ahorras
+        quedan: Quedan {n} días
+        queda_uno: Queda 1 día
+        ultimo_dia: Último día
       grupos:
         - titulo: Desde Bolivia
           medio: En bolivianos · pagas con QR
           filas:
             - nombre: Estudiantes
               nota: Con constancia de estudios
-              anticipada: Bs 240
-              regular: Bs 300
+              montos: [Bs 220, Bs 240, Bs 300]
             - nombre: Profesionales
-              anticipada: Bs 480
-              regular: Bs 600
+              montos: [Bs 400, Bs 480, Bs 600]
         - titulo: Desde otros países
           medio: En dólares · pagas con PayPal
           filas:
             - nombre: Estudiantes
               nota: Con constancia de estudios
-              anticipada: USD 25
-              regular: USD 30
+              montos: [USD 20, USD 25, USD 30]
             - nombre: Profesionales
-              anticipada: USD 50
-              regular: USD 60
+              montos: [USD 40, USD 50, USD 60]
     pasos:
       tarifa:
         titulo: Elige tu tarifa
-        texto: Las tarifas valen por los dos días. Si te inscribes en preventa, pagas menos. ¿No sabes cuál te corresponde? Escríbenos y te ayudamos.
+        texto: Las tarifas valen por los dos días y se actualizan en tres etapas; la vigente aparece resaltada. ¿No sabes cuál te corresponde? Escríbenos y te ayudamos.
       pago:
         titulo: Paga con QR o con PayPal
         texto: Usa el QR si pagas desde Bolivia, o PayPal si pagas desde otro país. Guarda tu comprobante.

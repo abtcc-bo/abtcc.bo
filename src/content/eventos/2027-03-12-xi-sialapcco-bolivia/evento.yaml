@@ -16,16 +16,36 @@ lugar:
   ciudad: Santa Cruz de la Sierra
   mapa: https://www.google.com/maps/search/?api=1&query=Hotel+Radisson+Santa+Cruz+de+la+Sierra
 tema: tajibo
-# Precios de preventa (por los dos días). Los de la página están en es.md (`precios`), con preventa y regular.
-# [PENDIENTE: fecha en que termina la preventa → agregar `hasta: "AAAA-MM-DDT23:59-04:00"` a estos dos y sumar los
-#  regulares con `desde` el día siguiente: estudiante Bs 300 / USD 30 y general Bs 600 / USD 60]
+# Precios por los dos días (para Google y las listas; el vencido deja de mostrarse solo). La tabla de la página está en es.md (`precios`).
+#   Tres etapas (12/12/2026): súper anticipado hasta el 31/12/2026, anticipado hasta el 22/02/2027 y regular desde
+#   el 23/02/2027. Los mismos montos están en `precios` del es.md: si cambia uno, cambiar los dos.
 costos:
+  - categoria: estudiante
+    bob: 220
+    usd: 20
+    hasta: "2026-12-31T23:59-04:00"
+  - categoria: general
+    bob: 400
+    usd: 40
+    hasta: "2026-12-31T23:59-04:00"
   - categoria: estudiante
     bob: 240
     usd: 25
+    desde: "2027-01-01T00:00-04:00"
+    hasta: "2027-02-22T23:59-04:00"
   - categoria: general
     bob: 480
     usd: 50
+    desde: "2027-01-01T00:00-04:00"
+    hasta: "2027-02-22T23:59-04:00"
+  - categoria: estudiante
+    bob: 300
+    usd: 30
+    desde: "2027-02-23T00:00-04:00"
+  - categoria: general
+    bob: 600
+    usd: 60
+    desde: "2027-02-23T00:00-04:00"
 certificacion:
   aval: Certificado digital de la ABTCC
 imagen: ./afiche.webp
