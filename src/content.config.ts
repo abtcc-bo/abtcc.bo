@@ -178,7 +178,7 @@ const eventosTextos = defineCollection({
 		 * ("XI" + "SIALAPCCO" + "Bolivia"). `sello`: hasta 3 líneas del sello girado ("YA ESTÁ" / "PREVENTA" /
 		 * "abierta", la última en cursiva). `foto`: si falta, usa `foto_cabecera`. `logo_aliado`: logo BLANCO de
 		 * quien organiza junto con la ABTCC. `hasta`: desde esa fecha deja de salir. `etapas`: sello y nota que
-		 * reemplazan a `sello` y `nota` hasta cada fecha (p. ej. "pago súper anticipado" hasta el 31 de diciembre,
+		 * reemplazan a `sello` y `nota` hasta cada fecha (p. ej. "pago súper anticipado" hasta el 6 de enero,
 		 * luego "preventa" hasta el 22 de febrero); pasada la última, vuelven `sello` y `nota`. Cambia sola, también
 		 * en páginas guardadas en caché.
 		 */

@@ -16,12 +16,12 @@ anuncio:
     - ABIERTA
     - inscríbete
   etapas:
-    - hasta: "2026-12-31T23:59-04:00"
+    - hasta: "2027-01-06T23:59-04:00"
       sello:
         - PAGO
         - SÚPER
         - anticipado
-      nota: Tarifa preferencial hasta el 31 de diciembre
+      nota: Tarifa preferencial hasta el 6 de enero
     - hasta: "2027-02-22T23:59-04:00"
       sello:
         - YA ESTÁ
@@ -153,11 +153,11 @@ seminario:
       etapas:
         - nombre: Pago súper anticipado
           corto: Súper anticipado
-          fechas: Hasta el 31 de diciembre
-          hasta: "2026-12-31T23:59-04:00"
+          fechas: Hasta el 6 de enero
+          hasta: "2027-01-06T23:59-04:00"
         - nombre: Pago anticipado
           corto: Anticipado
-          fechas: Del 1 de enero al 22 de febrero
+          fechas: Del 7 de enero al 22 de febrero
           hasta: "2027-02-22T23:59-04:00"
         - nombre: Pago regular
           corto: Regular
