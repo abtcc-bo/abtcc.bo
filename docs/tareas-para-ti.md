@@ -173,7 +173,11 @@ La página completa del evento **ya es pública** (desde el 22/11/2026, cuando s
 - [ ] Horario de cada día.
 - [ ] Confirmar que se llama "simposio" (como dice el plan) y no "seminario".
 - [ ] Lema del evento.
-- [ ] Programa y ponentes (foto, país y tema de cada uno).
+- [x] Ponentes: nombre, foto y país ✔ (16/12/2026, del afiche).
+- [ ] Tema y cargo de cada ponente, y el programa.
+- [ ] Confirmar con Karen su apellido: la web dice "Szupszynski" y el afiche, "Szupsynski".
+- [ ] Fotos más grandes de Yessica Pinzón y de Fredy Romero.
+- [ ] El archivo original del emblema nuevo (el de la web salió del afiche y se ve algo borroso).
 - [x] Forma de inscripción: QR, PayPal y comprobante por WhatsApp (+591 71402980) ✔ ya está en la página.
 - [x] Montos de cada tarifa (preventa y regular, en Bs y en USD) ✔
 - [x] Hasta qué fecha vale cada tarifa ✔ (súper anticipado hasta el 6 de enero, preventa hasta el 22 de febrero)

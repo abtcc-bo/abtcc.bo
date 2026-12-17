@@ -29,8 +29,10 @@ const { datos } = evento;
 const { titulo, dirigido_a, preguntas, programa, seminario } = evento.texto.data;
 const { Content } = await render(evento.texto);
 const facilitadores = await getEntries(datos.facilitadores);
-// Para Google: quienes exponen, de la lista de facilitadores o del programa.
-const nombresPonentes = facilitadores.length ? facilitadores.map((p) => p.data.nombre) : ponentesDelPrograma(evento).map((a) => a.ponente!);
+// Para Google: quienes exponen, de la lista de facilitadores, de los ponentes del simposio o del programa.
+const nombresPonentes = facilitadores.length
+	? facilitadores.map((p) => p.data.nombre)
+	: (seminario?.ponentes?.lista.map((p) => p.nombre.replaceAll('\u00a0', ' ')) ?? ponentesDelPrograma(evento).map((a) => a.ponente!));
 const abierta = inscripcionAbierta(evento);
 const pasado = yaPaso(evento);
 const navidad = datos.tema === 'navidad';

@@ -5,6 +5,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { SECCIONES } from './i18n/rutas';
 import { NOMBRES_ICONOS } from './datos/iconos';
+import { DIBUJOS_FORMATO } from './datos/dibujos';
 
 const sinExtension = ({ entry }: { entry: string }) => entry.replace(/\.(md|ya?ml)$/, '');
 
@@ -221,9 +222,33 @@ const eventosTextos = defineCollection({
 				}),
 				formatos: z.object({
 					nota: z.string().optional(),
-					/** `cifra` sube desde 0 al aparecer en pantalla; `icono` (opcional) va arriba de la tarjeta. */
-					lista: z.array(z.object({ cifra: z.string().optional(), icono: z.enum(NOMBRES_ICONOS).optional(), titulo: z.string(), texto: z.string() })),
+					/** `cifra` sube desde 0 al aparecer en pantalla; `icono` o `dibujo` (grande, sobre tarjeta de color) van arriba. */
+					lista: z.array(z.object({ cifra: z.string().optional(), icono: z.enum(NOMBRES_ICONOS).optional(), dibujo: z.enum(DIBUJOS_FORMATO).optional(), titulo: z.string(), texto: z.string() })),
 				}),
+				/**
+				 * Ponentes confirmados (PonentesSimposio.astro), entre los formatos y la historia: `fondo` (paisaje apaisado de la
+				 * ciudad, sin personas reconocibles), `enlace` (texto del enlace de la cabecera, con las caras; sin él, no sale),
+				 * `cierre` (fecha y sede al pie) y la `lista`: `foto` vertical 4:5 de 640 × 800 y `pais` con su código de dos
+				 * letras (su bandera se dibuja en el componente).
+				 */
+				ponentes: z
+					.object({
+						antetitulo: z.string(),
+						titulo: z.string(),
+						enlace: z.string().optional(),
+						cierre: z.string().optional(),
+						fondo: image(),
+						lista: z
+							.array(
+								z.object({
+									nombre: z.string(),
+									pais: z.string().regex(/^[a-z]{2}$/, 'País con su código de dos letras en minúsculas: "bo".'),
+									foto: image(),
+								}),
+							)
+							.min(1),
+					})
+					.optional(),
 				historia: z
 					.object({
 						antetitulo: z.string(),

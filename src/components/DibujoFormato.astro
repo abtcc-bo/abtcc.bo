@@ -1,0 +1,63 @@
+---
+// Dibujos de línea de los formatos de un simposio (como en el afiche del XI SIALAPCCO): verde con rayitas de color.
+// Se eligen con `dibujo` en `seminario.formatos.lista`. Decorativos: el título de la tarjeta dice lo mismo.
+import type { DibujoFormato } from '../datos/dibujos';
+
+interface Props {
+	nombre: DibujoFormato;
+}
+
+const { nombre } = Astro.props;
+---
+
+<svg class="dibujo" viewBox="0 0 92 76" aria-hidden="true" focusable="false">
+	{
+		nombre === 'mesa' && (
+			<>
+				<path class="rayas" d="M36 4h20a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-6l-4 5-4-5h-6a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z M20 18l-4-6 M12 25l-7-3 M72 18l4-6 M80 25l7-3" />
+				<path d="M19 33a7 7 0 1 0 0 14 7 7 0 1 0 0-14z M46 33a7 7 0 1 0 0 14 7 7 0 1 0 0-14z M73 33a7 7 0 1 0 0 14 7 7 0 1 0 0-14z M6 64v-4c0-7 5-12 13-12s13 5 13 12 M33 60c0-7 5-12 13-12s13 5 13 12 M60 60c0-7 5-12 13-12s13 5 13 12v4 M3 72c5-6 14-9 43-9s38 3 43 9" />
+			</>
+		)
+	}
+	{
+		nombre === 'poster' && (
+			<>
+				<path d="M14 4h46v58H14z M22 12h30v24H22z M22 33l9-10 7 7 5-5 9 9 M22 45h30 M22 53h18 M22 62v11 M52 62v11 M44 17a2 2 0 1 0 0 4 2 2 0 1 0 0-4z" />
+				<path class="rayas" d="M70 22l11-7 M72 33h13 M70 44l11 7" />
+			</>
+		)
+	}
+	{
+		nombre === 'oral' && (
+			<>
+				<path d="M38 4a10 10 0 1 0 0 20 10 10 0 1 0 0-20z M18 42v-2c0-8 8-13 20-13s20 5 20 13v2 M8 42h60v8H8z M14 50v23 M62 50v23 M62 42V30l-4-5" />
+				<path class="rayas" d="M74 20l8-11 M78 28l11-6 M79 36h11" />
+			</>
+		)
+	}
+	{
+		nombre === 'red' && (
+			<>
+				<path d="M44 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14z M30 32c0-8 6-12 14-12s14 4 14 12z M20 41a7 7 0 1 0 0 14 7 7 0 1 0 0-14z M6 70c0-8 6-12 14-12s14 4 14 12z M68 41a7 7 0 1 0 0 14 7 7 0 1 0 0-14z M54 70c0-8 6-12 14-12s14 4 14 12z M27 36l-3 4 M61 36l3 4 M40 62h8" />
+				<path class="rayas" d="M66 12l8-9 M70 21l12-6" />
+			</>
+		)
+	}
+</svg>
+
+<style>
+	.dibujo {
+		display: block;
+		width: 5.4rem;
+		height: auto;
+		margin-bottom: 0.8rem;
+		fill: none;
+		stroke: var(--color-titulos);
+		stroke-width: 3;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.rayas {
+		stroke: #c2255c;
+	}
+</style>

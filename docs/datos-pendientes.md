@@ -83,7 +83,10 @@ La página completa ya es pública (`src/content/eventos/2027-03-12-xi-sialapcco
 - [ ] ¿Simposio o seminario? El plan dice "Simposio Internacional ALAPCCO–ABTCC 2027": la página ahora dice "simposio" (antes decía "seminario"). Confirmar
 - [ ] Lema o tema central
 - [ ] Programa académico (lo cierra el Dr. Guillermo Rivera hacia el 10 dic.; ponentes internacionales hacia el 5 dic.): conferencias, talleres, conversatorios y mesas redondas, y comunicaciones orales; ponentes con foto, país y tema. Por pedido de ALAPCCO (23/11/2026) la web no muestra cantidades hasta que el programa esté cerrado: entonces agregar `cifra` a cada formato en `es.md`
-- [ ] Comunicaciones orales: criterios, fechas y forma de envío
+- [x] Ponentes ✔ (afiche del 16/12/2026): Guillermo Rivera (Bolivia), María Celeste Airaldi (Paraguay), Fredy Romero (Colombia), Karen P. Del Río Szupszynski (Brasil) y Yessica Pinzón (Panamá), con foto y país
+- [ ] Tema y cargo de cada ponente; confirmar el apellido de Karen (el afiche dice "Szupsynski"); fotos más grandes de Yessica (300 px) y de Fredy (397 px)
+- [ ] Archivo original del emblema nuevo (paño verde y blanco): el de la web es un recorte del afiche
+- [ ] Pósteres y presentaciones orales: criterios, fechas y forma de envío
 - [x] Tarifas ✔ (22/11/2026; súper anticipado el 12/12/2026), por los dos días: estudiantes Bs 220 / 240 / 300, profesionales Bs 400 / 480 / 600; internacionales USD 20 / 25 / 30 y USD 40 / 50 / 60 (súper anticipado hasta el 06/01 / anticipado hasta el 22/02 / regular)
 - [x] Fechas de las etapas de pago ✔ (12/12/2026): súper anticipado hasta el 06/01/2027 (ampliado desde el 31/12/2026), anticipado (preventa) hasta el 22/02/2027
 - [ ] ¿Hay tarifa especial para miembros de ALAPCCO o de la ABTCC? (el plan no la menciona: la saqué de la página)

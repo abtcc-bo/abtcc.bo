@@ -48,8 +48,8 @@ seminario:
       titulo: Hotel Radisson
       texto: Santa Cruz de la Sierra, Bolivia
     - icono: globo
-      titulo: Encuentro internacional
-      texto: Especialistas de América Latina
+      titulo: Ponentes
+      texto: De Bolivia, Paraguay, Colombia, Brasil y Panamá
     - icono: documento
       titulo: Certificado digital
       texto: Para quienes participan
@@ -59,25 +59,41 @@ seminario:
     sellos:
       promueve: Un simposio de
       organiza: Organiza en Bolivia
-  # [PENDIENTE: ponentes internacionales (se confirman hacia el 5 dic.) y programa académico (hacia el 10 dic.).
-  #  Pedido de ALAPCCO (23/11/2026): sin cantidad de conferencias, talleres ni mesas redondas hasta cerrar el
-  #  programa. Cuando se defina, agregar `cifra: "N"` a cada formato (sube desde 0 al aparecer en pantalla)]
+  # Los cuatro formatos del afiche (16/12/2026); las conferencias y los talleres van en `ponentes`.
+  # [PENDIENTE: programa académico. Pedido de ALAPCCO (23/11/2026): sin cantidad de conferencias, talleres ni mesas
+  #  redondas hasta cerrar el programa. Cuando se defina, agregar `cifra: "N"` a cada formato (sube desde 0)]
   formatos:
-    nota: Programa académico en preparación
     lista:
-      - icono: microfono
-        titulo: Conferencias
-        texto: Con invitados de distintos países.
-      - icono: taller
-        titulo: Talleres
-        texto: Práctica clínica guiada.
-      - icono: dialogo
-        titulo: Conversatorios y mesas redondas
+      - dibujo: mesa
+        titulo: Mesas redondas
         texto: Con profesionales de Bolivia y de la región.
-      - icono: documento
-        titulo: Comunicaciones orales
-        # [PENDIENTE: criterios, fechas y forma de envío de las comunicaciones orales]
-        texto: Un espacio para presentar tu trabajo. Pronto publicaremos los criterios y las fechas de envío.
+      - dibujo: poster
+        titulo: Presentación de pósteres
+        texto: Muestra tu trabajo y conversa con quienes se acercan a verlo.
+      - dibujo: oral
+        titulo: Presentaciones orales
+        # [PENDIENTE: criterios, fechas y forma de envío de pósteres y presentaciones orales]
+        texto: Pronto publicaremos los criterios y las fechas de envío.
+      - dibujo: red
+        titulo: Networking
+        texto: Oportunidades para conocer a colegas de otros países.
+  # Ponentes confirmados (afiche del 16/12/2026). Para sumar a alguien: su foto vertical (640 × 800) en `ponentes/` y
+  # una línea más. "\u00a0" es un espacio que no se corta: deja juntas dos palabras en el mismo renglón.
+  # [PENDIENTE: tema y cargo de cada ponente; confirmar el apellido de Karen (el afiche dice "Szupsynski");
+  #  fotos más grandes de Yessica Pinzón y de Fredy Romero]
+  ponentes:
+    antetitulo: Ponentes
+    titulo: "Conferencias y\u00a0talleres"
+    enlace: Conoce a los ponentes
+    cierre: 12 y 13 de marzo · Hotel Radisson
+    # Misma foto de la cabecera (su crédito ya sale arriba), recortada sobre la catedral.
+    fondo: ./ponentes/fondo.webp
+    lista:
+      - { nombre: Guillermo Rivera, pais: bo, foto: ./ponentes/guillermo-rivera.webp }
+      - { nombre: María Celeste Airaldi, pais: py, foto: ./ponentes/maria-celeste-airaldi.webp }
+      - { nombre: Fredy Romero, pais: co, foto: ./ponentes/fredy-romero.webp }
+      - { nombre: "Karen P. Del\u00a0Río Szupszynski", pais: br, foto: ./ponentes/karen-szupszynski.webp }
+      - { nombre: Yessica Pinzón, pais: pa, foto: ./ponentes/yessica-pinzon.webp }
   # Ediciones según la página de historia de ALAPCCO (alapcco.com/historia) y, la IX, según ASPETECC.
   # [PENDIENTE: que ALAPCCO confirme la lista y si Bolivia lo recibe por primera vez]
   historia:
@@ -224,6 +240,6 @@ seminario:
     boton: Quiero recibir novedades
 ---
 
-Es el simposio internacional que promueve la Federación Latinoamericana de Psicoterapias Cognitivas y Conductuales (ALAPCCO). Cada edición se celebra en un país distinto: los socios de ALAPCCO viajan a encontrarse con la comunidad local y a compartir la evidencia científica más actual.
+Es el **Simposio Internacional de Terapias Cognitivas Conductuales y Contextuales de ALAPCCO**, un espacio único que reúne a profesionales y estudiantes comprometidos con el avance de la psicoterapia basada en evidencia en Latinoamérica.
 
-En su undécima edición, el país anfitrión es Bolivia. Lo organiza la ABTCC, grupo de trabajo de ALAPCCO en el país, el 12 y 13 de marzo de 2027 en el Hotel Radisson de Santa Cruz de la Sierra.
+Cada edición se celebra en un país distinto. En 2027, Bolivia será sede de la undécima: la organiza la ABTCC, grupo de trabajo de ALAPCCO en el país.
