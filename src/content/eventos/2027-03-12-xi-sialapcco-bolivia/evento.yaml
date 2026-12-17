@@ -2,7 +2,7 @@
 # corto "marzo de 2027", que se borró). Solo en español: no hay en.md ni pt.md todavía.
 #
 # Datos del plan operativo (22/11/2026): 12 y 13 de marzo de 2027, Hotel Radisson de Santa Cruz de la Sierra.
-# [PENDIENTE: horario de cada día (las horas de abajo son provisionales), ponentes y programa (se cierran el 10 dic.)]
+# [PENDIENTE: horario de cada día (las horas de abajo son provisionales) y programa. Ponentes: en es.md (`ponentes`)]
 #
 # Inscripción SIN plataforma (decidido el 20/11/2026): la persona paga con el QR (desde Bolivia) o por PayPal
 # (desde otros países) y manda su comprobante al WhatsApp. El botón "Inscribirme por WhatsApp" sale solo
@@ -48,6 +48,8 @@ costos:
     desde: "2027-02-23T00:00-04:00"
 certificacion:
   aval: Certificado digital de la ABTCC
+# Emblema nuevo (paño verde y blanco), sacado del afiche del 16/12/2026.
+# [PENDIENTE: el archivo original del emblema: este recorte es pequeño y se ve algo borroso]
 imagen: ./afiche.webp
 # Catedral de Santa Cruz de la Sierra y tajibos en flor, en la Plaza 24 de Septiembre (recortada para que no se vean personas).
 # Foto de Wikimedia Commons con licencia CC BY 2.0: se puede usar libremente si se nombra al autor (credito_foto).

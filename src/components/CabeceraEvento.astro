@@ -29,6 +29,8 @@ const whatsapp = datos.whatsapp && contactoWhatsapp(datos.whatsapp, formato(ev.m
 // Evento con pago directo (QR / PayPal): el botón principal abre el WhatsApp con el mensaje de inscripción, y
 // "Cómo pagar" baja a los pasos de la página (si los tiene). El enlace de consultas sobra: es el mismo número.
 const porWhatsapp = inscripcionPorWhatsapp(evento, formato(ev.mensajeInscripcion, { evento: titulo }));
+// Ponentes confirmados de un simposio: sus caras con un enlace a la sección.
+const ponentes = evento.texto.data.seminario?.ponentes;
 const conPasos = Boolean(evento.texto.data.seminario?.inscripcion?.pasos);
 // "Presencial · Hotel Radisson, Santa Cruz de la Sierra" (o solo la ciudad si la sede aún no está definida).
 const lugar = datos.modalidad !== 'online' && datos.lugar ? ` · ${[datos.lugar.nombre, datos.lugar.ciudad].filter(Boolean).join(', ')}` : '';
@@ -136,6 +138,18 @@ const conTicket = navidad && !datos.por_confirmar && inscripcionAbierta(evento);
 				)
 			}
 		</p>
+		{
+			ponentes?.enlace && (
+				<a class="enlace-ponentes" href="#ponentes">
+					<span class="caras" aria-hidden="true">
+						{ponentes.lista.map((p) => (
+							<Image src={p.foto} alt="" width={128} height={128} fit="cover" position="top" loading="eager" />
+						))}
+					</span>
+					<span class="texto-enlace">{ponentes.enlace}</span>
+				</a>
+			)
+		}
 	</div>
 	{
 		conTicket ? (
@@ -225,6 +239,39 @@ const conTicket = navidad && !datos.por_confirmar && inscripcionAbierta(evento);
 		align-items: center;
 		gap: 0.75rem 1.25rem;
 		margin: 2rem 0 0;
+	}
+	/* Caras de los ponentes, encimadas, con el enlace a su sección. */
+	.enlace-ponentes {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1rem;
+		margin-top: 1.75rem;
+		font-family: var(--fuente-interfaz);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.caras {
+		display: flex;
+		padding-left: 0.7rem;
+	}
+	.caras img {
+		width: 3.1rem;
+		height: 3.1rem;
+		margin-left: -0.7rem;
+		border: 2px solid #fff;
+		border-radius: 50%;
+		object-fit: cover;
+		background: #e6e6dd;
+	}
+	.texto-enlace {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.25em;
+		text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
+	}
+	.enlace-ponentes:hover .texto-enlace {
+		text-decoration-thickness: 2px;
 	}
 	.whatsapp {
 		display: inline-flex;

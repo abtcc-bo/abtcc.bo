@@ -1,0 +1,277 @@
+---
+// Ponentes de un seminario o simposio (`seminario.ponentes` de su es.md), diseño del 16/12/2026 (elegido por el
+// usuario): una foto de la ciudad con velo verde que se funde abajo con el color del tema, los logos de ALAPCCO y de la
+// ABTCC a los lados del título, y un retrato en arco por persona con línea dorada, su bandera, su nombre y su país.
+// Sobrio a propósito: sin flores, recuadros ni botones.
+import { Image } from 'astro:assets';
+import logoBlanco from '../assets/logo-blanco.png';
+import { nombrePais, ruta, t, type Idioma } from '../i18n';
+import type { Evento } from '../lib/contenido';
+
+type Ponentes = NonNullable<NonNullable<Evento['texto']['data']['seminario']>['ponentes']>;
+
+interface Props {
+	ponentes: Ponentes;
+	/** Quien promueve el encuentro (`sello_cabecera`): su logo blanco va a la izquierda del título. */
+	sello?: Evento['texto']['data']['sello_cabecera'];
+	idioma: Idioma;
+}
+
+const { ponentes, sello, idioma } = Astro.props;
+
+// Banderas redondas (cuadrícula de 48 × 48). Para un país nuevo, agregar aquí sus trazos: [color, dibujo].
+const BANDERAS: Record<string, [string, string][]> = {
+	bo: [['#d52b1e', 'M0 0h48v16H0z'], ['#f9e300', 'M0 16h48v16H0z'], ['#007934', 'M0 32h48v16H0z']],
+	py: [['#d52b1e', 'M0 0h48v16H0z'], ['#ffffff', 'M0 16h48v16H0z'], ['#0038a8', 'M0 32h48v16H0z']],
+	co: [['#fcd116', 'M0 0h48v24H0z'], ['#003893', 'M0 24h48v12H0z'], ['#ce1126', 'M0 36h48v12H0z']],
+	br: [['#009c3b', 'M0 0h48v48H0z'], ['#ffdf00', 'M24 8L43 24 24 40 5 24z'], ['#002776', 'M24 16a8 8 0 1 0 0 16 8 8 0 1 0 0-16z']],
+	pa: [
+		['#ffffff', 'M0 0h48v48H0z'],
+		['#d21034', 'M24 0h24v24H24z'],
+		['#005293', 'M0 24h24v24H0z'],
+		['#005293', 'M15 9l1.4 4.1h4.3l-3.4 2.6 1.2 4.2-3.5-2.5-3.5 2.5 1.2-4.2-3.4-2.6h4.3z'],
+		['#d21034', 'M33 27l1.4 4.1h4.3l-3.4 2.6 1.2 4.2-3.5-2.5-3.5 2.5 1.2-4.2-3.4-2.6h4.3z'],
+	],
+};
+---
+
+<section id="ponentes" class="banda banda-azul banda-hoja ponentes-simposio" aria-labelledby="titulo-ponentes">
+	<div class="fondo" aria-hidden="true">
+		<Image src={ponentes.fondo} alt="" widths={[800, 1280, 1600]} sizes="100vw" />
+	</div>
+	<div class:list={['cabeza', { 'con-sello': sello }]}>
+		{
+			sello && (
+				<a class="logo-izquierda" href={sello.url} rel="noopener">
+					<Image src={sello.logo} alt={sello.nombre} widths={[300, 600]} sizes="15rem" />
+				</a>
+			)
+		}
+		<div class="titular">
+			<p class="rotulo">{ponentes.antetitulo}</p>
+			<h2 id="titulo-ponentes">{ponentes.titulo}</h2>
+		</div>
+		<a class="logo-derecha" href={ruta('inicio', idioma)}>
+			<Image src={logoBlanco} alt={t(idioma).sitio.sigla} widths={[200, 400]} sizes="10rem" />
+		</a>
+	</div>
+	<ul class="personas">
+		{
+			ponentes.lista.map((p) => (
+				<li>
+					<div class="arco">
+						<Image src={p.foto} alt="" widths={[240, 480, 640]} sizes="(max-width: 38rem) 42vw, 13rem" />
+						{BANDERAS[p.pais] && (
+							<svg class="bandera" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+								{BANDERAS[p.pais].map(([color, dibujo]) => (
+									<path fill={color} d={dibujo} />
+								))}
+							</svg>
+						)}
+					</div>
+					<h3>{p.nombre}</h3>
+					<p class="pais">{nombrePais(p.pais, idioma)}</p>
+				</li>
+			))
+		}
+	</ul>
+	{ponentes.cierre && <p class="cierre">{ponentes.cierre}</p>}
+</section>
+
+<style>
+	.ponentes-simposio {
+		isolation: isolate;
+		overflow: hidden;
+		padding-block: clamp(3.5rem, 7vw, 5.75rem) clamp(2.75rem, 5vw, 3.75rem);
+		background: var(--color-oscuro-profundo);
+	}
+	/* Foto de la ciudad: más oscura detrás del título y a los lados (logos); abajo se funde con el color liso. */
+	.fondo {
+		position: absolute;
+		inset: 0 0 auto;
+		z-index: -1;
+		height: 45rem;
+		max-height: 100%;
+	}
+	.fondo img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 50% 0;
+	}
+	.fondo::after {
+		content: '';
+		position: absolute;
+		inset: 0 0 -1px;
+		background:
+			linear-gradient(rgb(6 36 21 / 0.52) 0%, rgb(6 36 21 / 0.34) 42%, rgb(10 58 34 / 0.72) 72%, var(--color-oscuro-profundo) 92%),
+			radial-gradient(ellipse 34% 30% at 50% 22%, rgb(4 28 16 / 0.5), transparent),
+			linear-gradient(90deg, rgb(4 28 16 / 0.45), transparent 30% 70%, rgb(4 28 16 / 0.45));
+	}
+	.cabeza {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+		gap: 1.75rem 2.5rem;
+		align-items: center;
+	}
+	.cabeza a,
+	.cabeza img {
+		display: block;
+	}
+	.cabeza img {
+		width: 100%;
+		height: auto;
+	}
+	.logo-izquierda {
+		grid-column: 1;
+		width: min(100%, 14.75rem);
+	}
+	.logo-derecha {
+		grid-column: 3;
+		justify-self: end;
+		width: min(100%, 10rem);
+	}
+	.titular {
+		grid-column: 2;
+		text-align: center;
+	}
+	.rotulo {
+		margin: 0;
+		font-family: var(--fuente-interfaz);
+		font-size: 0.875rem;
+		font-weight: 800;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--color-realce);
+	}
+	h2 {
+		max-width: 8.5em;
+		margin: 0.6rem auto 0;
+		font-size: clamp(2.2rem, 1.3rem + 3vw, 3.5rem);
+		line-height: 1.08;
+		text-shadow: 0 2px 24px rgb(4 28 16 / 0.6);
+	}
+	.personas {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 2.6rem 1.3rem;
+		margin: 0;
+		padding: clamp(3rem, 6vw, 5rem) 0 0;
+		list-style: none;
+		text-align: center;
+	}
+	.personas li {
+		flex: 1 1 10rem;
+		min-width: 0;
+		max-width: 12.75rem;
+	}
+	/* Arco: línea dorada fina alrededor del retrato, con la bandera sobre el borde de abajo. */
+	.arco {
+		position: relative;
+		padding: 0.5rem;
+		border: 2px solid var(--color-realce);
+		border-radius: 7rem 7rem 0.6rem 0.6rem;
+	}
+	.arco img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		object-position: 50% 0;
+		border-radius: 6.5rem 6.5rem 0.25rem 0.25rem;
+		/* Para las fotos recortadas sin fondo. */
+		background: linear-gradient(#f4f1ea, #d3d8cf);
+		box-shadow: 0 24px 40px -18px rgb(0 0 0 / 0.6);
+	}
+	.bandera {
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		width: 2.6rem;
+		height: 2.6rem;
+		border: 3px solid var(--color-realce);
+		border-radius: 50%;
+		background: #fff;
+		transform: translate(-50%, 52%);
+	}
+	h3 {
+		margin: 2.25rem 0 0;
+		font-size: 1.35rem;
+		line-height: 1.18;
+	}
+	.pais {
+		margin: 0.45rem 0 0;
+		font-family: var(--fuente-interfaz);
+		font-size: 0.9375rem;
+		font-weight: 700;
+		letter-spacing: 0.04em;
+		line-height: 1.3;
+		color: var(--color-realce);
+	}
+	/* Fecha y sede entre dos líneas doradas. */
+	.cierre {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 1.65rem;
+		margin: 3.5rem 0 0;
+		font-family: var(--fuente-titulos);
+		font-size: clamp(1.2rem, 1rem + 0.8vw, 1.6rem);
+		font-style: italic;
+		font-weight: 600;
+		line-height: 1.3;
+		text-align: center;
+		color: #fff;
+	}
+	.cierre::before,
+	.cierre::after {
+		content: '';
+		flex: 1 1 0;
+		height: 1px;
+		background: color-mix(in srgb, var(--color-realce), transparent 50%);
+	}
+	/* Tableta: tres y dos. Los logos pasan arriba del título. */
+	@media (max-width: 56rem) {
+		.cabeza.con-sello {
+			grid-template-columns: 1fr 1fr;
+		}
+		.cabeza:not(.con-sello) {
+			grid-template-columns: 1fr;
+		}
+		.cabeza > a {
+			grid-column: auto;
+			justify-self: center;
+		}
+		.logo-izquierda {
+			width: 9rem;
+			max-width: 100%;
+		}
+		.logo-derecha {
+			width: 7rem;
+		}
+		.titular {
+			grid-column: 1 / -1;
+			order: 3;
+		}
+		.personas li {
+			flex-basis: 28%;
+		}
+		.cierre::before,
+		.cierre::after {
+			display: none;
+		}
+	}
+	/* Celular: de dos en dos. */
+	@media (max-width: 38rem) {
+		.personas li {
+			flex: 0 0 calc(50% - 0.65rem);
+		}
+		h3 {
+			font-size: 1.25rem;
+		}
+	}
+</style>

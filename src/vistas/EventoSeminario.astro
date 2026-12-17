@@ -8,6 +8,8 @@ import { render } from 'astro:content';
 import logoCompleto from '../assets/logo-completo.png';
 import logoAlapcco from '../assets/logo-alapcco.png';
 import Icono from '../components/Icono.astro';
+import DibujoFormato from '../components/DibujoFormato.astro';
+import PonentesSimposio from '../components/PonentesSimposio.astro';
 import TablaPrecios from '../components/TablaPrecios.astro';
 import MapaEdiciones from '../components/MapaEdiciones.astro';
 import FranjaFotos from '../components/FranjaFotos.astro';
@@ -99,7 +101,8 @@ const creditosViaje = (s.viaje?.fotos ?? []).filter((f) => f.credito);
 			{s.formatos.nota && <p class="etiqueta nota-formatos">{s.formatos.nota}</p>}
 			<ul class="formatos" data-animar>
 				{s.formatos.lista.map((f) => (
-					<li class="tarjeta">
+					<li class:list={['tarjeta', { 'con-dibujo': f.dibujo }]}>
+						{f.dibujo && <DibujoFormato nombre={f.dibujo} />}
 						{f.icono && <Icono nombre={f.icono} circulo />}
 						{f.cifra && (
 							<span class="cifra" data-contar={f.cifra}>
@@ -113,6 +116,8 @@ const creditosViaje = (s.viaje?.fotos ?? []).filter((f) => f.credito);
 			</ul>
 		</div>
 	</section>
+
+	{s.ponentes && <PonentesSimposio ponentes={s.ponentes} sello={evento.texto.data.sello_cabecera} idioma={idioma} />}
 
 	{
 		s.historia && (
@@ -661,6 +666,17 @@ const creditosViaje = (s.viaje?.fotos ?? []).filter((f) => f.credito);
 		padding: 1.5rem;
 		border-start-start-radius: 1.75rem;
 	}
+	/* Con `dibujo`, tarjetas verdes y amarillas en damero, como en el afiche. */
+	.formatos .con-dibujo {
+		border-color: transparent;
+		background: #dcefdc;
+	}
+	.formatos .con-dibujo:is(:nth-child(4n + 2), :nth-child(4n + 3)) {
+		background: #fdebc0;
+	}
+	.formatos .con-dibujo p {
+		color: #3f4c45;
+	}
 	.cifra {
 		display: block;
 		font-family: var(--fuente-titulos);
@@ -689,6 +705,10 @@ const creditosViaje = (s.viaje?.fotos ?? []).filter((f) => f.credito);
 	/* ---------- Historia ---------- */
 	.historia {
 		padding-top: 0;
+	}
+	/* Después de la banda de ponentes, la historia necesita su propio aire. */
+	:global(.ponentes-simposio) + .historia {
+		padding-top: clamp(3rem, 7vw, 5.5rem);
 	}
 	/* Mapa del recorrido a la izquierda (sobre un sol suave) y la lista de ediciones a la derecha. */
 	.recorrido-ediciones {
